@@ -10,7 +10,7 @@ workflows:
         script: |
           set -euo pipefail
           xcodebuild -version
-          xcodebuild -project JieJieEye.xcodeproj -target JieJieEye -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          xcodebuild -project JieJieEye.xcodeproj -target JieJieEye -configuration Release -sdk iphoneos SYMROOT=$PWD/build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
       - name: Package IPA
         script: |
           set -euo pipefail
