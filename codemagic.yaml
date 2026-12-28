@@ -1,0 +1,24 @@
+workflows:
+  ios-unsigned:
+    name: JieJieEye unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build unsigned
+        script: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project JieJieEye.xcodeproj -target JieJieEye -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+      - name: Package IPA
+        script: |
+          set -euo pipefail
+          APP=$(find build -name "JieJieEye.app" -path "*Release-iphoneos*" | head -1)
+          test -n "$APP"
+          test -d "$APP/PlugIns/JieJieEyeWidget.appex"
+          rm -rf Payload JieJieEye.ipa
+          mkdir -p Payload && cp -R "$APP" Payload/
+          zip -r JieJieEye.ipa Payload
+    artifacts:
+      - JieJieEye.ipa
