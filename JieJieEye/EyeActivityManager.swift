@@ -5,7 +5,7 @@ import Foundation
 enum EyeActivityManager {
     static var isWatching: Bool {
         Activity<EyeActivityAttributes>.activities.contains { activity in
-            activity.content.state.isWatching && !activity.content.isStale
+            activity.content.state.isWatching && (activity.content.staleDate.map { $0 > Date() } ?? true)
         }
     }
 
@@ -15,7 +15,7 @@ enum EyeActivityManager {
 
         let attributes = EyeActivityAttributes()
         let content = ActivityContent(
-            state: .init(isWatching: true),
+            state: EyeActivityAttributes.ContentState(isWatching: true),
             staleDate: Date().addingTimeInterval(3 * 60)
         )
         _ = try Activity<EyeActivityAttributes>.request(
@@ -28,7 +28,7 @@ enum EyeActivityManager {
     static func stop() async {
         for activity in Activity<EyeActivityAttributes>.activities {
             await activity.end(
-                ActivityContent(state: .init(isWatching: false), staleDate: nil),
+                ActivityContent(state: EyeActivityAttributes.ContentState(isWatching: false), staleDate: nil),
                 dismissalPolicy: .immediate
             )
         }
