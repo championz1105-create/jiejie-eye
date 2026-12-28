@@ -3,18 +3,27 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: macos-15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Build unsigned
         run: |
+          set -euo pipefail
+          xcodebuild -version
           xcodebuild -project JieJieEye.xcodeproj -target JieJieEye -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
       - name: Package IPA
         run: |
+          set -euo pipefail
           APP=$(find build -name "JieJieEye.app" -path "*Release-iphoneos*" | head -1)
           echo "APP=$APP"
+          test -n "$APP"
+          ls -R "$APP"
+          test -d "$APP/PlugIns/JieJieEyeWidget.appex"
+          rm -rf Payload JieJieEye.ipa
           mkdir -p Payload && cp -R "$APP" Payload/
           zip -r JieJieEye.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: JieJieEye-ipa
           path: JieJieEye.ipa
+          if-no-files-found: error

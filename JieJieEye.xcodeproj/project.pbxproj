@@ -18,8 +18,8 @@
 		FA1AF19941874D619FE958B4 = {isa = PBXBuildFile; fileRef = 867004175E664696B774CE1F; };
 		8D25AAEA623A4541840152A5 = {isa = PBXBuildFile; fileRef = 478690D7B15B40878D761E86; };
 		7493C9BE620E488D86B79687 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EyeLiveActivityWidget.swift"; sourceTree = "<group>"; };
-		5F5E54955C6849708043C1DB = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EyeActivityAttributes.swift"; sourceTree = "<group>"; };
-		7E94D2D0966641779D0B651E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EyeDrawing.swift"; sourceTree = "<group>"; };
+		5F5E54955C6849708043C1DB = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EyeActivityAttributes.swift"; path = "../JieJieEye/EyeActivityAttributes.swift"; sourceTree = "<group>"; };
+		7E94D2D0966641779D0B651E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EyeDrawing.swift"; path = "../JieJieEye/EyeDrawing.swift"; sourceTree = "<group>"; };
 		1377E677361644B7866FA2C1 = {isa = PBXBuildFile; fileRef = 7493C9BE620E488D86B79687; };
 		B92AD169E7504A86AF8D112A = {isa = PBXBuildFile; fileRef = 5F5E54955C6849708043C1DB; };
 		491B4E828EAE41A8BD08C357 = {isa = PBXBuildFile; fileRef = 7E94D2D0966641779D0B651E; };
